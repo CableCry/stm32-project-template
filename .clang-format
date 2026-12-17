@@ -1,0 +1,16 @@
+# Code style for our files (src/, include/, test/). Most editors apply it on
+# save. To do it by hand: python scripts/format.py
+#
+# LLVM style: 2 spaces, 80 columns, braces on the same line. The few changes
+# below are the only differences from it.
+BasedOnStyle: LLVM
+
+# The order of includes can matter in embedded code (a HAL header before the
+# one that needs it), so the formatter leaves it alone.
+SortIncludes: Never
+
+# A function with a body always gets its own lines. Empty ones may stay short.
+AllowShortFunctionsOnASingleLine: Empty
+
+# Tables lined up by hand, like the task schedule, are left as written when
+# wrapped in:   // clang-format off   ...   // clang-format on

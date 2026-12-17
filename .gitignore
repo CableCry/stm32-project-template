@@ -1,0 +1,19 @@
+# PlatformIO build output and the PC test programs
+.pio/
+
+# made by `pio run -t compiledb`, differs per machine
+compile_commands.json
+
+# editors
+.vscode/
+.cache/
+.idea/
+
+# Python
+__pycache__/
+
+# CubeMX leftovers. The generated code under cubemx/ IS committed, so a fresh
+# clone builds without CubeMX installed.
+cubemx/**/mx.scratch
+cubemx/**/*_save
+cubemx/**/.mxproject

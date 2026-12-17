@@ -1,0 +1,3 @@
+[submodule "lib/Embedded-Library"]
+	path = lib/Embedded-Library
+	url = https://github.com/UGA-Motorsports-FSAE-IC/Embedded-Library.git

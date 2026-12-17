@@ -1,0 +1,41 @@
+# clangd settings (the C/C++ language server behind most editors: completion,
+# go to definition, errors as you type).
+#
+# clangd reads the real compiler flags from compile_commands.json, which is not
+# committed. Make it once, and again after adding files or changing
+# platformio.ini:
+#
+#     pio run -e example_c092 -t compiledb
+#
+# With more than one chip, the env you run this for is the one the editor sees.
+
+# PC tests: built with the PC compiler by scripts/host_tests.py, not PlatformIO,
+# so the flags are given here instead of taken from the firmware build.
+If:
+  PathMatch: test/host/.*
+CompileFlags:
+  CompilationDatabase: None
+  Add:
+    - -std=gnu++17
+    - -Wall
+    - -Wextra
+    - -I../../include
+    - -I../../src/logic
+---
+# Firmware: flags come from compile_commands.json. The compiler in it is
+# arm-none-eabi-gcc, so tell clang the real target and drop the GCC-only flags
+# it does not know.
+If:
+  PathExclude: test/host/.*
+CompileFlags:
+  Add:
+    - --target=arm-none-eabi
+  Remove:
+    - -specs=*
+    - -fno-threadsafe-statics
+---
+# Generated code, the vendor HAL and libraries: their warnings are not ours.
+If:
+  PathMatch: (cubemx|lib)/.*
+Diagnostics:
+  Suppress: ["*"]

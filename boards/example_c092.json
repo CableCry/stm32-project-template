@@ -1,0 +1,24 @@
+{
+  "build": {
+    "cpu": "cortex-m0plus",
+    "f_cpu": "12000000L",
+    "mcu": "stm32c092rct6",
+    "product_line": "STM32C092xx"
+  },
+  "debug": {
+    "default_tools": ["stlink"],
+    "jlink_device": "STM32C092RC",
+    "openocd_target": "stm32c0x",
+    "svd_path": "STM32C092.svd"
+  },
+  "frameworks": [],
+  "name": "Example (STM32C092RCT6, NUCLEO-C092RC)",
+  "upload": {
+    "maximum_ram_size": 30720,
+    "maximum_size": 262144,
+    "protocol": "stlink",
+    "protocols": ["stlink", "jlink", "cmsis-dap", "blackmagic"]
+  },
+  "url": "https://www.st.com/en/evaluation-tools/nucleo-c092rc.html",
+  "vendor": "ST"
+}
